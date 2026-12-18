@@ -13,82 +13,16 @@
     <meta name="theme-color" content="#0b3b36" />
     <title>AR-учебник по химии — анимации молекулярных реакций</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <script type="module" crossorigin src="./assets/index-CAYDaCvs.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-PNNyVNwB.css">
+    <script type="module" crossorigin src="./assets/index-DTuTABOf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D4i5SBLm.css">
   </head>
   <body>
     <div id="app">
-      <!-- Стартовый экран -->
-      <section id="start-screen" class="screen start-screen" aria-labelledby="app-title">
-        <div class="start-screen__inner">
-          <header class="hero">
-            <p class="hero__eyebrow">Дополненная реальность · WebAR</p>
-            <h1 id="app-title" class="hero__title">AR-учебник по химии</h1>
-            <p class="hero__subtitle">
-              Наведите камеру смартфона на маркер — и молекулярная реакция
-              оживёт в трёхмерной анимации прямо над страницей учебника.
-            </p>
-          </header>
-
-          <ol class="steps" aria-label="Как это работает">
-            <li class="steps__item">
-              <span class="steps__num">1</span>
-              <span>Откройте страницу на смартфоне</span>
-            </li>
-            <li class="steps__item">
-              <span class="steps__num">2</span>
-              <span>Разрешите доступ к камере</span>
-            </li>
-            <li class="steps__item">
-              <span class="steps__num">3</span>
-              <span>Наведите камеру на маркер реакции</span>
-            </li>
-          </ol>
-
-          <section class="reactions-preview" aria-labelledby="reactions-title">
-            <h2 id="reactions-title" class="reactions-preview__title">
-              Доступные реакции
-            </h2>
-            <ul id="reaction-list" class="reaction-list"></ul>
-          </section>
-
-          <div class="start-actions">
-            <button id="btn-start" class="btn btn--primary" type="button">
-              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M4 7.5A2.5 2.5 0 0 1 6.5 5h2.2l1.1-1.5h4.4L15.3 5h2.2A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linejoin="round"
-                />
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="3.4"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                />
-              </svg>
-              Запустить AR
-            </button>
-            <p class="start-actions__note">
-              Работает в мобильных браузерах с поддержкой камеры и WebGL.
-              Для доступа к камере страница должна быть открыта по HTTPS.
-            </p>
-          </div>
-
-          <details class="help">
-            <summary class="help__summary">Что делать, если камера не запускается?</summary>
-            <ul class="help__list">
-              <li>Убедитесь, что страница открыта по адресу <code>https://…</code>.</li>
-              <li>Разрешите браузеру доступ к камере в настройках сайта.</li>
-              <li>Закройте другие приложения, которые уже используют камеру.</li>
-              <li>Обновите страницу и попробуйте снова.</li>
-            </ul>
-          </details>
-        </div>
+      <!-- Стартовый экран: только кнопка запуска -->
+      <section id="start-screen" class="screen start-screen" aria-label="Запуск приложения">
+        <button id="btn-start" class="btn btn--start" type="button">
+          Запустить приложение
+        </button>
       </section>
 
       <!-- Экран дополненной реальности -->

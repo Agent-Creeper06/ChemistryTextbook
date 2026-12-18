@@ -3,12 +3,11 @@
  * строка состояния, карточка реакции, кнопки управления и окно ошибки.
  */
 export class AppUI {
-  constructor({ reactions, handlers }) {
+  constructor({ handlers }) {
     this.handlers = handlers;
     this.el = {
       startScreen: document.getElementById("start-screen"),
       arScreen: document.getElementById("ar-screen"),
-      reactionList: document.getElementById("reaction-list"),
       btnStart: document.getElementById("btn-start"),
       status: document.getElementById("status"),
       statusText: document.getElementById("status-text"),
@@ -30,40 +29,7 @@ export class AppUI {
     };
 
     this.errorHandlers = { retry: null, close: null };
-    this.renderReactionList(reactions);
     this.bindEvents();
-  }
-
-  renderReactionList(reactions) {
-    const fragment = document.createDocumentFragment();
-    reactions.forEach((reaction, index) => {
-      const item = document.createElement("li");
-      item.className = "reaction-list__item";
-
-      const badge = document.createElement("span");
-      badge.className = "reaction-list__index";
-      badge.textContent = String(index + 1);
-
-      const body = document.createElement("div");
-      body.className = "reaction-list__body";
-
-      const title = document.createElement("p");
-      title.className = "reaction-list__title";
-      title.textContent = reaction.title;
-
-      const equation = document.createElement("p");
-      equation.className = "reaction-list__equation";
-      equation.textContent = reaction.equation;
-
-      const description = document.createElement("p");
-      description.className = "reaction-list__description";
-      description.textContent = reaction.description;
-
-      body.append(title, equation, description);
-      item.append(badge, body);
-      fragment.append(item);
-    });
-    this.el.reactionList.replaceChildren(fragment);
   }
 
   bindEvents() {

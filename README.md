@@ -40,6 +40,7 @@ chemistry-ar/
 │   ├── magnesium-oxide.blend
 │   ├── iron-sulfide.blend
 │   └── previews/                  # контрольные кадры сцен (PNG)
+├── docs/                          # готовая сборка для ветки Pages /docs
 ├── index.html                     # разметка стартового экрана и AR-режима
 ├── package.json
 ├── vite.config.js                 # base: "./" для размещения в подкаталоге Pages
@@ -59,7 +60,8 @@ chemistry-ar/
 ├── scripts/
 │   ├── blender/
 │   │   └── make_reaction_animations.py  # сборка сцен Blender и экспорт GLB
-│   └── generate-placeholders.mjs  # генератор простых тестовых заглушек
+│   ├── generate-placeholders.mjs  # генератор простых тестовых заглушек
+│   └── sync-docs.mjs              # копирование dist/ → docs/ для Pages
 └── src/
     ├── main.js                    # точка входа, связывает UI и AR-сессию
     ├── ar.js                      # ARSession: камера, MindAR, маркеры, состояния
@@ -167,35 +169,46 @@ blender --background --factory-startup \
 
 ## Публикация на GitHub Pages
 
-1. Создайте репозиторий на GitHub (например, `chemistry-ar`) и загрузите в него
-   содержимое папки `chemistry-ar` (ветка `main`):
+> **Важно:** Pages должен раздавать **собранный** сайт (`docs/` или `dist/`),
+> а не исходники из корня репозитория. Если выбрать ветку `main` и папку
+> `/ (root)`, GitHub отдаст исходный `index.html` с `<script src="/src/main.js">` —
+> он не запустится (кнопка «Запустить приложение» будет неактивной). Кроме того, при
+> загрузке папки через веб-интерфейс GitHub скрытые файлы (`.github/`, `.nojekyll`)
+> часто не загружаются.
 
-   ```bash
-   git init
-   git add .
-   git commit -m "AR-учебник по химии"
-   git branch -M main
-   git remote add origin https://github.com/<ваш-логин>/chemistry-ar.git
-   git push -u origin main
-   ```
+### Вариант 1 (самый простой, без GitHub Actions) — папка `docs`
 
-2. В репозитории откройте **Settings → Pages** и в разделе **Build and deployment**
-   выберите источник **GitHub Actions**.
-3. После push откроется вкладка **Actions** — workflow «Deploy to GitHub Pages»
-   соберёт проект (`npm ci --ignore-scripts && npm run build`) и опубликует `dist`.
-   При необходимости запустите его вручную кнопкой **Run workflow**.
+В проекте уже есть готовый каталог `docs/` (копия `dist/`). При изменении кода
+или анимаций обновляйте его командой `npm run build:docs`.
+
+1. Загрузите в репозиторий папку `docs/` целиком (ветка `main`).
+2. Откройте **Settings → Pages → Build and deployment**:
+   - **Source:** Deploy from a branch;
+   - **Branch:** `main`, папка **`/docs`**;
+   - нажмите **Save**.
+3. Через 1–2 минуты сайт откроется по адресу
+   `https://<ваш-логин>.github.io/<репозиторий>/`.
+
+### Вариант 2 — GitHub Actions
+
+1. В репозитории должен находиться файл `.github/workflows/deploy.yml`
+   (скрытая папка `.github` не попадает в репозиторий при перетаскивании
+   файлов через веб-интерфейс — используйте GitHub Desktop/git или создайте
+   файл вручную: **Add file → Create new file**, имя
+   `.github/workflows/deploy.yml`, вставьте содержимое из проекта).
+2. **Settings → Pages → Build and deployment → Source:** GitHub Actions.
+3. После push вкладка **Actions** → workflow «Deploy to GitHub Pages» соберёт
+   проект (`npm ci --ignore-scripts && npm run build`) и опубликует `dist`.
+
 4. Через 1–2 минуты сайт будет доступен по HTTPS:
 
-   `https://<ваш-логин>.github.io/chemistry-ar/`
+   `https://<логин>.github.io/<репозиторий>/`
 
    Именно этот адрес нужно открыть на смартфоне: GitHub Pages обеспечивает
    HTTPS, без которого мобильные браузеры не дают доступ к камере.
 
 5. Распечатайте маркеры из `public/markers/` (удобно на плотной бумаге, размер
    квадрата 7–10 см) и наведите камеру.
-
-> В `vite.config.js` задано `base: "./"`, поэтому сборка работает и в корне
-> домена, и в подкаталоге `/chemistry-ar/` без дополнительных настроек.
 
 ## Добавление новой реакции
 

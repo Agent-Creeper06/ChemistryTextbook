@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
+    "build:docs": "vite build && node scripts/sync-docs.mjs",
     "preview": "vite preview --host",
     "placeholders": "node scripts/generate-placeholders.mjs"
   },

@@ -7,7 +7,6 @@ const container = document.getElementById("ar-container");
 let session = null;
 
 const ui = new AppUI({
-  reactions: REACTIONS,
   handlers: {
     onStart: () => startAR(),
     onPauseToggle: () => session?.togglePause(),
