@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="AR-учебник по химии: наведите камеру смартфона на маркер, чтобы увидеть трёхмерную анимацию молекулярной реакции."
+    />
+    <meta name="theme-color" content="#0b3b36" />
+    <title>AR-учебник по химии — анимации молекулярных реакций</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" crossorigin src="./assets/index-CAYDaCvs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-PNNyVNwB.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Стартовый экран -->
+      <section id="start-screen" class="screen start-screen" aria-labelledby="app-title">
+        <div class="start-screen__inner">
+          <header class="hero">
+            <p class="hero__eyebrow">Дополненная реальность · WebAR</p>
+            <h1 id="app-title" class="hero__title">AR-учебник по химии</h1>
+            <p class="hero__subtitle">
+              Наведите камеру смартфона на маркер — и молекулярная реакция
+              оживёт в трёхмерной анимации прямо над страницей учебника.
+            </p>
+          </header>
+
+          <ol class="steps" aria-label="Как это работает">
+            <li class="steps__item">
+              <span class="steps__num">1</span>
+              <span>Откройте страницу на смартфоне</span>
+            </li>
+            <li class="steps__item">
+              <span class="steps__num">2</span>
+              <span>Разрешите доступ к камере</span>
+            </li>
+            <li class="steps__item">
+              <span class="steps__num">3</span>
+              <span>Наведите камеру на маркер реакции</span>
+            </li>
+          </ol>
+
+          <section class="reactions-preview" aria-labelledby="reactions-title">
+            <h2 id="reactions-title" class="reactions-preview__title">
+              Доступные реакции
+            </h2>
+            <ul id="reaction-list" class="reaction-list"></ul>
+          </section>
+
+          <div class="start-actions">
+            <button id="btn-start" class="btn btn--primary" type="button">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 7.5A2.5 2.5 0 0 1 6.5 5h2.2l1.1-1.5h4.4L15.3 5h2.2A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="3.4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+              </svg>
+              Запустить AR
+            </button>
+            <p class="start-actions__note">
+              Работает в мобильных браузерах с поддержкой камеры и WebGL.
+              Для доступа к камере страница должна быть открыта по HTTPS.
+            </p>
+          </div>
+
+          <details class="help">
+            <summary class="help__summary">Что делать, если камера не запускается?</summary>
+            <ul class="help__list">
+              <li>Убедитесь, что страница открыта по адресу <code>https://…</code>.</li>
+              <li>Разрешите браузеру доступ к камере в настройках сайта.</li>
+              <li>Закройте другие приложения, которые уже используют камеру.</li>
+              <li>Обновите страницу и попробуйте снова.</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <!-- Экран дополненной реальности -->
+      <section id="ar-screen" class="screen ar-screen" aria-label="Режим дополненной реальности" hidden>
+        <div id="ar-container" class="ar-container"></div>
+
+        <div class="hud hud--top">
+          <div id="status" class="status" role="status" aria-live="polite">
+            <span class="status__dot" aria-hidden="true"></span>
+            <span id="status-text" class="status__text">Запуск камеры…</span>
+          </div>
+        </div>
+
+        <div id="reaction-card" class="reaction-card" hidden>
+          <p id="reaction-card-title" class="reaction-card__title"></p>
+          <p id="reaction-card-equation" class="reaction-card__equation"></p>
+        </div>
+
+        <div class="hud hud--bottom">
+          <div id="playback-controls" class="controls" hidden>
+            <button
+              id="btn-pause"
+              class="btn btn--control"
+              type="button"
+              aria-label="Пауза"
+              title="Пауза"
+            >
+              <svg id="icon-pause" class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor" />
+                <rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor" />
+              </svg>
+              <svg id="icon-play" class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                <path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor" />
+              </svg>
+              <span id="btn-pause-label" class="btn__label">Пауза</span>
+            </button>
+
+            <button
+              id="btn-replay"
+              class="btn btn--control"
+              type="button"
+              aria-label="Повторить анимацию"
+              title="Повторить"
+            >
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M19 12a7 7 0 1 1-2.05-4.95"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path d="M19 4.5V9h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="btn__label">Повтор</span>
+            </button>
+          </div>
+
+          <button id="btn-exit" class="btn btn--ghost" type="button">
+            Завершить AR
+          </button>
+        </div>
+      </section>
+
+      <!-- Экран ошибки -->
+      <div id="error-overlay" class="overlay" role="alertdialog" aria-modal="true" aria-labelledby="error-title" hidden>
+        <div class="overlay__card">
+          <div class="overlay__icon" aria-hidden="true">!</div>
+          <h2 id="error-title" class="overlay__title">Не удалось запустить AR</h2>
+          <p id="error-message" class="overlay__message"></p>
+          <div class="overlay__actions">
+            <button id="btn-error-retry" class="btn btn--primary" type="button">Попробовать снова</button>
+            <button id="btn-error-close" class="btn btn--secondary" type="button">На главный экран</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <p style="padding: 24px; font-family: sans-serif">
+        Для работы AR-учебника необходимо включить JavaScript.
+      </p>
+    </noscript>
+  </body>
+</html>
