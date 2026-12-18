@@ -1,0 +1,20 @@
+{
+  "name": "chemistry-ar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AR-учебник по химии с анимацией молекулярных реакций (WebAR: MindAR + Three.js + Blender GLB)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "placeholders": "node scripts/generate-placeholders.mjs"
+  },
+  "dependencies": {
+    "mind-ar": "1.2.5",
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "vite": "5.4.21"
+  }
+}
